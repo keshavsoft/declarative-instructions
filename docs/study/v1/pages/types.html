@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instruction Types — declarative-instructions</title>
+  <meta name="description"
+    content="All 29 V4 instruction entries and execution patterns in declarative-instructions.">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F1FC;
+      background-image: radial-gradient(circle at 85% 15%, rgba(91, 70, 229, 0.08), transparent 45%);
+      color: #18171F;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: #5B46E5;
+      color: #FFFFFF;
+      border-color: #5B46E5;
+    }
+
+    .filter-btn[aria-pressed="false"] {
+      background-color: #FFFFFF;
+      color: #5B5770;
+      border-color: #E5DFF5;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#DDD6FE] selection:text-[#18171F]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E5DFF5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Own Logo & Brand -->
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#5B46E5] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(91,70,229,0.28)] group-hover:bg-[#4A35D1] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" />
+          </svg>
+        </span>
+        <span class="font-bold text-sm sm:text-[15px] tracking-tight text-[#18171F]">
+          declarative-instructions
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 text-[13px] font-medium overflow-x-auto">
+        <a href="../index.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Home
+        </a>
+        <a href="./story.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Story
+        </a>
+        <a href="./types.html"
+          class="px-3 py-1.5 rounded-lg bg-[#EFEBFD] text-[#5B46E5] font-semibold whitespace-nowrap">
+          Instruction Types
+        </a>
+        <a href="./how-to-use.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          How to Use
+        </a>
+        <a href="./examples.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Examples
+        </a>
+        <a href="./package.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Package
+        </a>
+        <a href="../../../monaco/v2/index.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Monaco
+        </a>
+
+        <a href="https://github.com/keshavsoft/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F8F6FE] text-[#18171F] border border-[#DFD8F2] transition shrink-0"
+          title="GitHub Repository">
+          <svg class="w-4 h-4 shrink-0 text-[#18171F]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          <span class="hidden sm:inline font-medium">GitHub</span>
+        </a>
+
+        <a href="https://www.npmjs.com/package/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F8F6FE] text-[#18171F] border border-[#DFD8F2] transition shrink-0"
+          title="npm Package">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="3" fill="#CB3837" />
+            <path d="M4.5 4.5h15v15h-5v-10h-5v10h-5z" fill="#FFFFFF" />
+          </svg>
+          <span class="hidden sm:inline font-medium">npm</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+
+      <!-- Heading Card -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl shadow-[0_10px_32px_-10px_rgba(91,70,229,0.09)] p-6 sm:p-8">
+        <p class="text-xs font-semibold tracking-wider uppercase text-[#5B46E5] mb-2">V4 Catalog · 29 Entries</p>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#18171F]">
+          Instruction Types &amp; Execution Patterns
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-[#3F3C52] max-w-2xl">
+          Every entry in <code class="font-mono text-xs bg-[#F3F0FC] px-1.5 py-0.5 rounded">instructions.json</code> uses one of four execution functions (or static <code class="font-mono text-xs bg-[#F3F0FC] px-1.5 py-0.5 rounded">null</code> template insertion) across 4 UI component groups.
+        </p>
+
+        <!-- Execution Functions Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <code class="font-mono text-xs font-semibold text-[#5B46E5]">fromCollection</code>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">Maps a 1D array (<code class="font-mono">columns</code>, <code class="font-mono">items</code>, <code class="font-mono">data</code>) using one template key.</p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <code class="font-mono text-xs font-semibold text-[#5B46E5]">rowOnColumn / columnOnRow</code>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">2D pairing of <code class="font-mono">rowKey</code> + <code class="font-mono">columnKey</code> for table bodies, selects, and datalists.</p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <code class="font-mono text-xs font-semibold text-[#5B46E5]">applyTemplate</code>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">Applies a template once against the <code class="font-mono">data</code> object for card headers, bodies, and footers.</p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <code class="font-mono text-xs font-semibold text-[#5B46E5]">func: null + skipIf</code>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">Static <code class="font-mono">push</code> / <code class="font-mono">unshift</code> / <code class="font-mono">pushToRows</code> steps, optionally guarded by <code class="font-mono">skipIf</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Bar + Catalog Grid -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-bold text-[#18171F]">All 29 V4 Instructions</h2>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter instruction groups">
+            <button type="button" aria-pressed="true" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">All (29)</button>
+            <button type="button" aria-pressed="false" data-filter="tables" class="filter-btn px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Tables &amp; Features (16)</button>
+            <button type="button" aria-pressed="false" data-filter="forms" class="filter-btn px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Forms &amp; Selects (5)</button>
+            <button type="button" aria-pressed="false" data-filter="cards" class="filter-btn px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Cards &amp; Accordions (4)</button>
+            <button type="button" aria-pressed="false" data-filter="lists" class="filter-btn px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Lists &amp; Menus (4)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Tables Core -->
+          <div id="tables" data-group="tables" class="group-card bg-white border border-[#E5DFF5] rounded-2xl p-6 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-[#18171F]">Core Table Construction</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#EFEBFD] text-[#5B46E5]">5</span>
+            </div>
+            <ul class="font-mono text-xs text-[#5B5770] space-y-2">
+              <li><strong class="text-[#18171F]">buildColgroup</strong> — column widths (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildHeader</strong> — header cells (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildHeaderClickable</strong> — clickable headers (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildBody</strong> — rows × cells (<code class="text-[#5B46E5]">rowOnColumn</code>)</li>
+              <li><strong class="text-[#18171F]">buildFooter</strong> — footer cells (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+            </ul>
+          </div>
+
+          <!-- Serial & Options -->
+          <div data-group="tables" class="group-card bg-white border border-[#E5DFF5] rounded-2xl p-6 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-[#18171F]">Serial, Search &amp; Options Features</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#EFEBFD] text-[#5B46E5]">11</span>
+            </div>
+            <ul class="font-mono text-xs text-[#5B5770] space-y-2">
+              <li><strong class="text-[#18171F]">set-serial</strong>, <strong class="text-[#18171F]">serial-show-serial</strong>, <strong class="text-[#18171F]">serial</strong> — serial column injection</li>
+              <li><strong class="text-[#18171F]">set-search</strong>, <strong class="text-[#18171F]">search-show-label</strong>, <strong class="text-[#18171F]">search-show-input</strong>, <strong class="text-[#18171F]">search-show-helper</strong>, <strong class="text-[#18171F]">search</strong> — search toolbar &amp; slots (<code class="text-[#5B46E5]">skipIf</code>)</li>
+              <li><strong class="text-[#18171F]">options-show-button</strong>, <strong class="text-[#18171F]">options-show-edit-button</strong>, <strong class="text-[#18171F]">options-show-delete-button</strong> — row action columns</li>
+            </ul>
+          </div>
+
+          <!-- Forms & Selects -->
+          <div id="forms" data-group="forms" class="group-card bg-white border border-[#E5DFF5] rounded-2xl p-6 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-[#18171F]">Forms, Selects &amp; Datalists</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#EFEBFD] text-[#5B46E5]">5</span>
+            </div>
+            <ul class="font-mono text-xs text-[#5B5770] space-y-2">
+              <li><strong class="text-[#18171F]">buildFormField</strong> — form inputs from <code class="text-[#5B46E5]">$.columns</code></li>
+              <li><strong class="text-[#18171F]">buildSelectWithOptions</strong> — select + options (<code class="text-[#5B46E5]">columnOnRow</code>)</li>
+              <li><strong class="text-[#18171F]">buildSelectOptions</strong> — option elements (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildOptionsArray</strong> — standalone options array</li>
+              <li><strong class="text-[#18171F]">buildDataListWithOptions</strong> — datalist + options (<code class="text-[#5B46E5]">columnOnRow</code>)</li>
+            </ul>
+          </div>
+
+          <!-- Cards & Accordions -->
+          <div id="cards" data-group="cards" class="group-card bg-white border border-[#E5DFF5] rounded-2xl p-6 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-[#18171F]">Cards &amp; Accordions</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#EFEBFD] text-[#5B46E5]">4</span>
+            </div>
+            <ul class="font-mono text-xs text-[#5B5770] space-y-2">
+              <li><strong class="text-[#18171F]">buildAccordionItems</strong> — accordion items (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildCardHeader</strong> — card header (<code class="text-[#5B46E5]">applyTemplate</code>)</li>
+              <li><strong class="text-[#18171F]">buildCardBody</strong> — card body (<code class="text-[#5B46E5]">applyTemplate</code>)</li>
+              <li><strong class="text-[#18171F]">buildCardFooter</strong> — card footer (<code class="text-[#5B46E5]">applyTemplate</code>)</li>
+            </ul>
+          </div>
+
+          <!-- Lists & Menus -->
+          <div id="lists" data-group="lists" class="group-card bg-white border border-[#E5DFF5] rounded-2xl p-6 shadow-xs space-y-3 md:col-span-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-[#18171F]">Lists &amp; Navigation Menus</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#EFEBFD] text-[#5B46E5]">4</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 font-mono text-xs text-[#5B5770] gap-2">
+              <li><strong class="text-[#18171F]">buildListItems</strong> — simple list items (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildListGroupItems</strong> — list-group items (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildMenuItems</strong> — navigation menu items (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+              <li><strong class="text-[#18171F]">buildMenuCards</strong> — menu card grid (<code class="text-[#5B46E5]">fromCollection</code>)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E5DFF5] bg-white/90 py-5 text-xs text-[#6B6682]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>declarative-instructions · Study V1</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="./story.html" class="hover:text-[#5B46E5] transition">Story</a>
+        <a href="./types.html" class="text-[#5B46E5] font-semibold">Instruction Types</a>
+        <a href="./how-to-use.html" class="hover:text-[#5B46E5] transition">How to Use</a>
+        <a href="./examples.html" class="hover:text-[#5B46E5] transition">Examples</a>
+        <a href="./package.html" class="hover:text-[#5B46E5] transition">Package</a>
+        <a href="../../../monaco/v2/index.html" class="hover:text-[#5B46E5] transition">Monaco</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const groupCards = document.querySelectorAll('.group-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        groupCards.forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-group') === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>

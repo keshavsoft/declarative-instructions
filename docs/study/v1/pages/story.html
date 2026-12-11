@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story — declarative-instructions</title>
+  <meta name="description"
+    content="The architectural story behind declarative-instructions: decoupling UI assembly from compiler code from V1 to V4.">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F1FC;
+      background-image: radial-gradient(circle at 85% 15%, rgba(91, 70, 229, 0.08), transparent 45%);
+      color: #18171F;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#DDD6FE] selection:text-[#18171F]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E5DFF5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Own Logo & Brand -->
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#5B46E5] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(91,70,229,0.28)] group-hover:bg-[#4A35D1] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" />
+          </svg>
+        </span>
+        <span class="font-bold text-sm sm:text-[15px] tracking-tight text-[#18171F]">
+          declarative-instructions
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 text-[13px] font-medium overflow-x-auto">
+        <a href="../index.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Home
+        </a>
+        <a href="./story.html"
+          class="px-3 py-1.5 rounded-lg bg-[#EFEBFD] text-[#5B46E5] font-semibold whitespace-nowrap">
+          Story
+        </a>
+        <a href="./types.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Instruction Types
+        </a>
+        <a href="./how-to-use.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          How to Use
+        </a>
+        <a href="./examples.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Examples
+        </a>
+        <a href="./package.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Package
+        </a>
+        <a href="../../../monaco/v2/index.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Monaco
+        </a>
+
+        <a href="https://github.com/keshavsoft/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F8F6FE] text-[#18171F] border border-[#DFD8F2] transition shrink-0"
+          title="GitHub Repository">
+          <svg class="w-4 h-4 shrink-0 text-[#18171F]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          <span class="hidden sm:inline font-medium">GitHub</span>
+        </a>
+
+        <a href="https://www.npmjs.com/package/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F8F6FE] text-[#18171F] border border-[#DFD8F2] transition shrink-0"
+          title="npm Package">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="3" fill="#CB3837" />
+            <path d="M4.5 4.5h15v15h-5v-10h-5v10h-5z" fill="#FFFFFF" />
+          </svg>
+          <span class="hidden sm:inline font-medium">npm</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+
+      <!-- Intro Card -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl shadow-[0_10px_32px_-10px_rgba(91,70,229,0.09)] p-6 sm:p-9">
+        <p class="text-xs font-semibold tracking-wider uppercase text-[#5B46E5] mb-2">The Story</p>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#18171F]">
+          Why UI Assembly Belongs in Data, Not Hardcoded Loops
+        </h1>
+        <p class="mt-4 text-[#3F3C52] text-[15px] sm:text-base leading-relaxed">
+          In traditional UI compilers, assembly logic is embedded inside imperative JavaScript functions—querying containers, looping over columns, creating rows and cells, checking feature flags, and mutating nodes. <code class="font-mono text-xs bg-[#F3F0FC] px-1.5 py-0.5 rounded text-[#18171F]">declarative-instructions</code> extracts those assembly decisions into versioned JSON data.
+        </p>
+      </section>
+
+      <!-- Chapter 1: Pure Data Boundary -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl shadow-[0_6px_22px_-8px_rgba(24,23,31,0.06)] p-6 sm:p-8 space-y-4">
+        <span class="text-xs font-mono uppercase tracking-wider text-[#6B6682] font-semibold">01 · Pure Data Boundary</span>
+        <h2 class="text-xl font-bold text-[#18171F]">Zero Execution, Zero State, Zero DOM</h2>
+        <p class="text-sm sm:text-[15px] text-[#3F3C52] leading-relaxed">
+          The package exports the instruction catalog directly as a zero-dependency ES module. It does not run instructions, own application state, evaluate JSONPath queries, or mount browser DOM.
+        </p>
+        <p class="text-sm sm:text-[15px] text-[#3F3C52] leading-relaxed">
+          For browser explorers and tools, the catalog can also be registered onto <code class="font-mono text-xs bg-[#F3F0FC] px-1.5 py-0.5 rounded">globalThis.ks.declarative.instructions</code> as <code class="font-mono text-xs bg-[#F3F0FC] px-1.5 py-0.5 rounded">{ meta, data }</code>.
+        </p>
+      </section>
+
+      <!-- Chapter 2: How a Table Comes Together -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl shadow-[0_6px_22px_-8px_rgba(24,23,31,0.06)] p-6 sm:p-8 space-y-4">
+        <span class="text-xs font-mono uppercase tracking-wider text-[#6B6682] font-semibold">02 · Assembly Walkthrough</span>
+        <h2 class="text-xl font-bold text-[#18171F]">How a Table Assembles Using <code class="font-mono text-base">data.json</code></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <h3 class="font-semibold text-[#18171F]">1. Semantic <code class="font-mono text-xs">data-role</code> Slots</h3>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">
+              The <code class="font-mono">base</code> tree in <code class="font-mono">data.json</code> marks slots such as <code class="font-mono">table-colgroup</code>, <code class="font-mono">table-header-row</code>, <code class="font-mono">table-body</code>, <code class="font-mono">table-footer-row</code>, and <code class="font-mono">search-toolbar</code>.
+            </p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <h3 class="font-semibold text-[#18171F]">2. Columns &amp; Rows</h3>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">
+              <code class="font-mono">buildColgroup</code>, <code class="font-mono">buildHeader</code>, and <code class="font-mono">buildFooter</code> read <code class="font-mono">$.data.columns</code> via <code class="font-mono">fromCollection</code>, while <code class="font-mono">buildBody</code> crosses rows × columns via <code class="font-mono">rowOnColumn</code>.
+            </p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <h3 class="font-semibold text-[#18171F]">3. Feature Arrays</h3>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">
+              Optional pipelines like <code class="font-mono">set-serial</code> (<code class="font-mono">unshift</code>) and <code class="font-mono">options-show-edit-button</code> (<code class="font-mono">push</code> / <code class="font-mono">pushToRows</code>) inject extra columns cleanly across all table sections.
+            </p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <h3 class="font-semibold text-[#18171F]">4. Idempotent Guards (<code class="font-mono text-xs">skipIf</code>)</h3>
+            <p class="text-xs text-[#5B5770] mt-1.5 leading-relaxed">
+              Search toolbar rules (<code class="font-mono">set-search</code>, <code class="font-mono">search-show-*</code>) include <code class="font-mono">skipIf</code> JSONPath checks so repeated runs never duplicate elements.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Version Evolution -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl shadow-[0_6px_22px_-8px_rgba(24,23,31,0.06)] p-6 sm:p-8 space-y-4">
+        <span class="text-xs font-mono uppercase tracking-wider text-[#6B6682] font-semibold">03 · Version Evolution</span>
+        <h2 class="text-xl font-bold text-[#18171F]">From V1 to V4</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <div class="font-mono font-semibold text-[#18171F]">V1 &amp; V2</div>
+            <p class="text-[#5B5770] mt-1.5 leading-relaxed">
+              Core table rules (<code class="font-mono text-xs">buildColgroup</code>, <code class="font-mono text-xs">buildHeader</code>, <code class="font-mono text-xs">buildBody</code>, <code class="font-mono text-xs">buildFooter</code>) and <code class="font-mono text-xs">serial</code>, <code class="font-mono text-xs">search</code>, <code class="font-mono text-xs">options</code> arrays.
+            </p>
+          </div>
+          <div class="bg-[#F8F6FE] border border-[#E5DFF5] rounded-xl p-4">
+            <div class="font-mono font-semibold text-[#18171F]">V3</div>
+            <p class="text-[#5B5770] mt-1.5 leading-relaxed">
+              Introduced <code class="font-mono text-xs">buildHeaderClickable</code> and broadened component blueprints.
+            </p>
+          </div>
+          <div class="bg-[#EFEBFD] border border-[#C9BDF9] rounded-xl p-4">
+            <div class="font-mono font-semibold text-[#5B46E5]">V4 (Latest · 29 entries)</div>
+            <p class="text-[#3F3C52] mt-1.5 leading-relaxed">
+              Added <code class="font-mono text-xs">skipIf</code> guards, modular <code class="font-mono text-xs">set-serial</code> / <code class="font-mono text-xs">options-show-*</code> pipelines, forms/cards/menus/lists, and companion <code class="font-mono text-xs">data.json</code> synced to <code class="font-mono text-xs">docs/json/v4/</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E5DFF5] bg-white/90 py-5 text-xs text-[#6B6682]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>declarative-instructions · Study V1</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="./story.html" class="text-[#5B46E5] font-semibold">Story</a>
+        <a href="./types.html" class="hover:text-[#5B46E5] transition">Instruction Types</a>
+        <a href="./how-to-use.html" class="hover:text-[#5B46E5] transition">How to Use</a>
+        <a href="./examples.html" class="hover:text-[#5B46E5] transition">Examples</a>
+        <a href="./package.html" class="hover:text-[#5B46E5] transition">Package</a>
+        <a href="../../../monaco/v2/index.html" class="hover:text-[#5B46E5] transition">Monaco</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
