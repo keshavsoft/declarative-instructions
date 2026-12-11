@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use — declarative-instructions</title>
+  <meta name="description"
+    content="How a compatible runner reads and executes the declarative-instructions contract.">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Own Logo & Brand -->
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shadow-xs group-hover:bg-blue-700 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" />
+          </svg>
+        </span>
+        <span class="font-bold text-sm sm:text-[15px] tracking-tight text-slate-900">
+          declarative-instructions
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 text-[13px] font-medium overflow-x-auto">
+        <a href="../index.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Home
+        </a>
+        <a href="./story.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Story
+        </a>
+        <a href="./types.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Instruction Types
+        </a>
+        <a href="./how-to-use.html"
+          class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] text-[#2563EB] font-semibold whitespace-nowrap">
+          How to Use
+        </a>
+        <a href="./examples.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Examples
+        </a>
+        <a href="./package.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Package
+        </a>
+        <a href="../../../monaco/v2/index.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Monaco
+        </a>
+
+        <a href="https://github.com/keshavsoft/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition shrink-0"
+          title="GitHub Repository">
+          <svg class="w-4 h-4 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          <span class="hidden sm:inline font-medium">GitHub</span>
+        </a>
+
+        <a href="https://www.npmjs.com/package/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition shrink-0"
+          title="npm Package">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="3" fill="#CB3837" />
+            <path d="M4.5 4.5h15v15h-5v-10h-5v10h-5z" fill="#FFFFFF" />
+          </svg>
+          <span class="hidden sm:inline font-medium">npm</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+
+      <!-- Heading -->
+      <section class="bg-white border border-slate-200/80 rounded-2xl shadow-[0_8px_30px_-10px_rgba(15,23,42,0.06)] p-6 sm:p-8">
+        <p class="text-xs font-semibold tracking-wider uppercase text-[#2563EB] mb-2">How It Works</p>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          Using the Instruction Contract
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+          Import the catalog in JavaScript or fetch the published JSON, then feed each entry to a compatible runner alongside your <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">base</code> + <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">data</code> state and spec templates.
+        </p>
+
+        <!-- Pipeline -->
+        <div class="grid grid-cols-1 md:grid-cols-7 items-center gap-3 mt-6 text-center">
+          <div class="md:col-span-2 bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4 text-left">
+            <div class="font-mono text-[11px] uppercase text-slate-500 font-semibold">1. Input State</div>
+            <div class="font-semibold text-sm text-slate-900 mt-1">base + data + templates</div>
+            <p class="text-xs text-slate-500 mt-1">Owned by the consumer application.</p>
+          </div>
+          <div class="hidden md:block font-mono text-slate-400 text-lg">+</div>
+          <div class="md:col-span-2 bg-[#EFF6FF] border border-blue-200 rounded-xl p-4 text-left">
+            <div class="font-mono text-[11px] uppercase text-[#2563EB] font-semibold">2. Catalog Rule</div>
+            <div class="font-semibold text-sm text-slate-900 mt-1">v4/instructions.json</div>
+            <p class="text-xs text-slate-600 mt-1">Defines source, transform, template, target &amp; guard.</p>
+          </div>
+          <div class="hidden md:block font-mono text-slate-400 text-lg">→</div>
+          <div class="md:col-span-1 bg-slate-900 text-white rounded-xl p-4">
+            <div class="font-mono text-[11px] uppercase text-blue-300 font-semibold">3. Result</div>
+            <div class="font-semibold text-sm mt-1">Updated UI Spec</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Contract Fields -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+          <code class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">sourcePath</code>
+          <h2 class="font-semibold text-base text-slate-900 mt-3">Where to read values</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Locates input values in state—e.g. <code class="font-mono text-xs">"$.data.columns"</code>, <code class="font-mono text-xs">{ rows, columns }</code>, <code class="font-mono text-xs">{ fileName: "data", jsonPath: "$.items" }</code>, or <code class="font-mono text-xs">null</code> for static actions.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+          <code class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">func</code>
+          <h2 class="font-semibold text-base text-slate-900 mt-3">Which transform to run</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Names the transformation: <code class="font-mono text-xs">fromCollection</code>, <code class="font-mono text-xs">rowOnColumn</code>, <code class="font-mono text-xs">applyTemplate</code>, or <code class="font-mono text-xs">null</code> for direct template actions.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+          <code class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">templateKey</code>
+          <h2 class="font-semibold text-base text-slate-900 mt-3">Which template to stamp</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Selects a template name from the spec catalog. Two-dimensional operations pair <code class="font-mono text-xs">rowKey</code> and <code class="font-mono text-xs">columnKey</code>.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs sm:col-span-2">
+          <code class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">destinationPath</code>
+          <h2 class="font-semibold text-base text-slate-900 mt-3">Where to place the result</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Identifies the JSONPath location to update (such as <code class="font-mono text-xs">data-role == 'table-body'</code>), with optional actions like <code class="font-mono text-xs">push</code>, <code class="font-mono text-xs">unshift</code>, <code class="font-mono text-xs">pushToRows</code>, or <code class="font-mono text-xs">unshiftSerialToRows</code>.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+          <code class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">skipIf</code>
+          <h2 class="font-semibold text-base text-slate-900 mt-3">Optional duplicate guard</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Optional JSONPath condition checked before executing so matching nodes are not inserted more than once.
+          </p>
+        </div>
+      </section>
+
+      <!-- Code Usage -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base text-slate-900">Import in JavaScript (ESM)</h2>
+            <button type="button" data-copy-text="import instructions from &quot;declarative-instructions&quot;;"
+              class="copy-btn px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 font-mono text-[11px] text-slate-700 cursor-pointer">
+              Copy
+            </button>
+          </div>
+          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>import instructions from "declarative-instructions";
+
+const bodyInstruction = instructions.buildBody;
+const serialSteps = instructions["set-serial"];</pre>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base text-slate-900">Fetch Live V4 JSON</h2>
+            <button type="button" data-copy-text="https://keshavsoft.github.io/declarative-instructions/json/v4/instructions.json"
+              class="copy-btn px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 font-mono text-[11px] text-slate-700 cursor-pointer">
+              Copy URL
+            </button>
+          </div>
+          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>const res = await fetch(
+  "https://keshavsoft.github.io/declarative-instructions/json/v4/instructions.json"
+);
+const catalog = await res.json();</pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white py-5 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>declarative-instructions · Study V1</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="./story.html" class="hover:text-slate-900 transition">Story</a>
+        <a href="./types.html" class="hover:text-slate-900 transition">Instruction Types</a>
+        <a href="./how-to-use.html" class="text-slate-900 font-semibold">How to Use</a>
+        <a href="./examples.html" class="hover:text-slate-900 transition">Examples</a>
+        <a href="./package.html" class="hover:text-slate-900 transition">Package</a>
+        <a href="../../../monaco/v2/index.html" class="hover:text-slate-900 transition">Monaco</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.getAttribute('data-copy-text');
+        if (!value) return;
+        const original = button.textContent;
+        try {
+          await copyToClipboard(value);
+          button.textContent = 'Copied!';
+          setTimeout(() => { button.textContent = original; }, 1600);
+        } catch (err) {
+          console.error('Copy failed', err);
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

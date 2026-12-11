@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples — declarative-instructions</title>
+  <meta name="description"
+    content="Real V4 instruction examples and companion sample payload (data.json) in declarative-instructions.">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F1FC;
+      background-image: radial-gradient(circle at 85% 15%, rgba(91, 70, 229, 0.08), transparent 45%);
+      color: #18171F;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: #5B46E5;
+      color: #FFFFFF;
+      border-color: #5B46E5;
+    }
+
+    .tab-btn[aria-selected="false"] {
+      background-color: #FFFFFF;
+      color: #5B5770;
+      border-color: #E5DFF5;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#DDD6FE] selection:text-[#18171F]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E5DFF5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Own Logo & Brand -->
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#5B46E5] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(91,70,229,0.28)] group-hover:bg-[#4A35D1] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" />
+          </svg>
+        </span>
+        <span class="font-bold text-sm sm:text-[15px] tracking-tight text-[#18171F]">
+          declarative-instructions
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 text-[13px] font-medium overflow-x-auto">
+        <a href="../index.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Home
+        </a>
+        <a href="./story.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Story
+        </a>
+        <a href="./types.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Instruction Types
+        </a>
+        <a href="./how-to-use.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          How to Use
+        </a>
+        <a href="./examples.html"
+          class="px-3 py-1.5 rounded-lg bg-[#EFEBFD] text-[#5B46E5] font-semibold whitespace-nowrap">
+          Examples
+        </a>
+        <a href="./package.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Package
+        </a>
+        <a href="../../../monaco/v2/index.html"
+          class="px-2.5 py-1.5 rounded-lg text-[#5B5770] hover:text-[#18171F] hover:bg-[#F4F1FC] transition whitespace-nowrap">
+          Monaco
+        </a>
+
+        <a href="https://github.com/keshavsoft/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F8F6FE] text-[#18171F] border border-[#DFD8F2] transition shrink-0"
+          title="GitHub Repository">
+          <svg class="w-4 h-4 shrink-0 text-[#18171F]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          <span class="hidden sm:inline font-medium">GitHub</span>
+        </a>
+
+        <a href="https://www.npmjs.com/package/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F8F6FE] text-[#18171F] border border-[#DFD8F2] transition shrink-0"
+          title="npm Package">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="3" fill="#CB3837" />
+            <path d="M4.5 4.5h15v15h-5v-10h-5v10h-5z" fill="#FFFFFF" />
+          </svg>
+          <span class="hidden sm:inline font-medium">npm</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+
+      <!-- Examples Card -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl shadow-[0_10px_32px_-10px_rgba(91,70,229,0.09)] p-6 sm:p-8 space-y-5">
+        <div>
+          <p class="text-xs font-semibold tracking-wider uppercase text-[#5B46E5] mb-2">V4 Snippets &amp; Payloads</p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#18171F]">
+            Instruction Examples
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-[#3F3C52]">
+            Inspect real definitions from <code class="font-mono text-xs bg-[#F3F0FC] px-1.5 py-0.5 rounded">instructions.json</code> across different use cases.
+          </p>
+        </div>
+
+        <div role="tablist" aria-label="Instruction examples" class="flex flex-wrap gap-2">
+          <button type="button" role="tab" aria-selected="true" data-tab="table-body"
+            class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium cursor-pointer transition">
+            buildBody (2D Matrix)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="form-accordion"
+            class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium cursor-pointer transition">
+            buildFormField &amp; Accordion
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="serial"
+            class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium cursor-pointer transition">
+            set-serial (Array)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="search"
+            class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium cursor-pointer transition">
+            set-search (skipIf)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="card"
+            class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium cursor-pointer transition">
+            Card &amp; Menu
+          </button>
+        </div>
+
+        <div data-panel="table-body" class="tab-panel bg-[#18171F] text-[#F4F1FC] rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>{
+  "buildBody": {
+    "type": "rowOnColumn",
+    "narration": "Build table body",
+    "sourcePath": {
+      "rows": "$.data.data",
+      "columns": "$.data.columns"
+    },
+    "destinationPath": {
+      "jsonPath": "$..*[?@.attributes['data-role'] == 'table-body'].children"
+    },
+    "templateKey": {
+      "rowKey": "buildBodyTr",
+      "columnKey": "buildBodyCell"
+    },
+    "func": "rowOnColumn"
+  }
+}</pre>
+        </div>
+
+        <div data-panel="form-accordion" class="tab-panel hidden bg-[#18171F] text-[#F4F1FC] rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>{
+  "buildFormField": {
+    "type": "single",
+    "narration": "Build form fields from columns",
+    "destinationPath": {
+      "fileName": "base",
+      "filePath": ["children"],
+      "jsonPath": "$..*[?@.attributes['data-role'] == 'form-body']"
+    },
+    "sourcePath": { "fileName": "data", "jsonPath": "$.columns" },
+    "templateKey": "buildFormField",
+    "func": "fromCollection"
+  },
+  "buildAccordionItems": {
+    "type": "single",
+    "narration": "Build accordion items from array",
+    "destinationPath": { "fileName": "base", "filePath": ["children"] },
+    "sourcePath": { "fileName": "data", "jsonPath": "$.items" },
+    "templateKey": "buildAccordionItem",
+    "func": "fromCollection"
+  }
+}</pre>
+        </div>
+
+        <div data-panel="serial" class="tab-panel hidden bg-[#18171F] text-[#F4F1FC] rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>{
+  "set-serial": [
+    {
+      "narration": "Prepend the serial column width to the table colgroup.",
+      "destinationPath": {
+        "action": "unshift",
+        "jsonPath": "$.base..*[?@.attributes['data-role'] == 'table-colgroup'].children"
+      },
+      "sourcePath": null,
+      "templateKey": "colGroupForSerial",
+      "func": null
+    },
+    {
+      "narration": "Prepend the serial header cell to the table header row.",
+      "destinationPath": {
+        "action": "unshift",
+        "jsonPath": "$.base..*[?@.attributes['data-role'] == 'table-header-row'].children"
+      },
+      "sourcePath": null,
+      "templateKey": "headerSerialCell",
+      "func": null
+    }
+  ]
+}</pre>
+        </div>
+
+        <div data-panel="search" class="tab-panel hidden bg-[#18171F] text-[#F4F1FC] rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>{
+  "set-search": {
+    "narration": "Insert the search toolbar frame before the table when a search feature is enabled.",
+    "destinationPath": {
+      "fileName": "base",
+      "filePath": ["children"],
+      "action": "unshift",
+      "jsonPath": "$.base.children"
+    },
+    "sourcePath": null,
+    "templateKey": "searchToolbar",
+    "func": null,
+    "skipIf": "$..*[?@.attributes['data-role'] == 'search-toolbar']"
+  }
+}</pre>
+        </div>
+
+        <div data-panel="card" class="tab-panel hidden bg-[#18171F] text-[#F4F1FC] rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>{
+  "buildCardBody": {
+    "type": "single",
+    "narration": "Build card body content",
+    "destinationPath": {
+      "fileName": "base",
+      "filePath": ["children"],
+      "action": "push",
+      "jsonPath": "$..*[?@.attributes['data-role'] == 'card-body']"
+    },
+    "sourcePath": { "fileName": "data" },
+    "templateKey": "buildCardBodyTemplate",
+    "func": "applyTemplate"
+  },
+  "buildMenuCards": {
+    "type": "single",
+    "narration": "Build menu cards grid",
+    "destinationPath": { "fileName": "base", "filePath": ["children"] },
+    "sourcePath": { "fileName": "data", "jsonPath": "$.items" },
+    "templateKey": "buildMenuCardItemTemplate",
+    "func": "fromCollection"
+  }
+}</pre>
+        </div>
+      </section>
+
+      <!-- Sample Data -->
+      <section class="bg-white border border-[#E5DFF5] rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-[#18171F]">Sample Payload (<code class="font-mono text-base">data.json</code>)</h2>
+          <a href="../../../json/v4/data.json" class="text-xs font-semibold text-[#5B46E5] hover:underline">Open full data.json →</a>
+        </div>
+        <div class="bg-[#18171F] text-[#F4F1FC] rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>{
+  "base": {
+    "tagName": "div",
+    "attributes": { "data-role": "table-parent", "id": "table-parent-id" },
+    "children": [
+      { "tagName": "div", "attributes": { "data-role": "search-toolbar" }, "children": [ ... ] },
+      { "tagName": "table", "children": [
+        { "tagName": "colgroup", "attributes": { "data-role": "table-colgroup" } },
+        { "tagName": "thead", "children": [{ "tagName": "tr", "attributes": { "data-role": "table-header-row" } }] },
+        { "tagName": "tbody", "attributes": { "data-role": "table-body" } },
+        { "tagName": "tfoot", "children": [{ "tagName": "tr", "attributes": { "data-role": "table-footer-row" } }] }
+      ]}
+    ]
+  },
+  "data": {
+    "columns": [
+      { "columnName": "itemName", "label": "Item Name", "type": "text", "width": "260px", "required": true },
+      { "columnName": "category", "label": "Category", "type": "select", "options": ["Fasteners", "Raw Materials", "Extrusions", "Electrical"] },
+      { "columnName": "baseUnit", "label": "Base Unit", "type": "text", "width": "120px" }
+    ],
+    "data": [
+      { "itemName": "0.09/30mm High Tensile Bolt", "category": "Fasteners", "baseUnit": "kgs", "openingRate": "1200.00/kgs", "inStock": true }
+    ]
+  }
+}</pre>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E5DFF5] bg-white/90 py-5 text-xs text-[#6B6682]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>declarative-instructions · Study V1</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="./story.html" class="hover:text-[#5B46E5] transition">Story</a>
+        <a href="./types.html" class="hover:text-[#5B46E5] transition">Instruction Types</a>
+        <a href="./how-to-use.html" class="hover:text-[#5B46E5] transition">How to Use</a>
+        <a href="./examples.html" class="text-[#5B46E5] font-semibold">Examples</a>
+        <a href="./package.html" class="hover:text-[#5B46E5] transition">Package</a>
+        <a href="../../../monaco/v2/index.html" class="hover:text-[#5B46E5] transition">Monaco</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabButtons.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== target);
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>

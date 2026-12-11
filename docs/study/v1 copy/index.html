@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (!location.pathname.endsWith('/') && !location.pathname.split('/').pop().includes('.')) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <title>declarative-instructions — Study V1</title>
+  <meta name="description"
+    content="A versioned JSON catalog of instructions for assembling JSON UI specifications.">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Own Logo & Brand -->
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shadow-xs group-hover:bg-blue-700 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2" />
+          </svg>
+        </span>
+        <span class="font-bold text-sm sm:text-[15px] tracking-tight text-slate-900">
+          declarative-instructions
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 text-[13px] font-medium overflow-x-auto">
+        <a href="./index.html"
+          class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] text-[#2563EB] font-semibold whitespace-nowrap">
+          Home
+        </a>
+        <a href="./pages/story.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Story
+        </a>
+        <a href="./pages/types.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Instruction Types
+        </a>
+        <a href="./pages/how-to-use.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          How to Use
+        </a>
+        <a href="./pages/examples.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Examples
+        </a>
+        <a href="./pages/package.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Package
+        </a>
+        <a href="../../monaco/v2/index.html"
+          class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition whitespace-nowrap">
+          Monaco
+        </a>
+
+        <a href="https://github.com/keshavsoft/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition shrink-0"
+          title="GitHub Repository">
+          <svg class="w-4 h-4 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          <span class="hidden sm:inline font-medium">GitHub</span>
+        </a>
+
+        <a href="https://www.npmjs.com/package/declarative-instructions" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition shrink-0"
+          title="npm Package">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="3" fill="#CB3837" />
+            <path d="M4.5 4.5h15v15h-5v-10h-5v10h-5z" fill="#FFFFFF" />
+          </svg>
+          <span class="hidden sm:inline font-medium">npm</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex items-center py-10 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+
+      <section class="bg-white border border-slate-200/80 rounded-2xl shadow-[0_10px_35px_-10px_rgba(15,23,42,0.08)] p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Column: Short Story from README + More -> -->
+          <div class="lg:col-span-6 space-y-4">
+            <p class="text-xs font-semibold tracking-wider uppercase text-slate-500">
+              DECLARATIVE-INSTRUCTIONS
+            </p>
+
+            <p class="text-[15px] sm:text-base text-slate-700 leading-[1.75]">
+              A renderer needs to know where to read values, which transformation to apply, which template to use, and where to place the result. This package records those decisions as data inside <code class="font-mono text-[13px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">instructions.json</code> so a compatible consumer can inspect and execute them.
+            </p>
+
+            <p class="text-[15px] sm:text-base text-slate-700 leading-[1.75]">
+              The package exports the instruction catalog directly as pure data. It does not run the instructions, own input state, or mount browser DOM—giving you 29 declarative blueprints covering tables, features, forms, selects, datalists, accordions, cards, lists, and menus, paired with a sample <code class="font-mono text-[13px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">base</code> + <code class="font-mono text-[13px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">data</code> payload.
+              <a href="./pages/story.html" class="ml-1 font-semibold text-slate-900 underline underline-offset-4 hover:text-[#2563EB] transition">More →</a>
+            </p>
+          </div>
+
+          <!-- Right Column: Instructions Provided Summary Panel -->
+          <div class="lg:col-span-6">
+            <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">
+                  INSTRUCTIONS PROVIDED (29)
+                </span>
+                <a href="./pages/types.html" class="text-xs font-semibold text-slate-900 underline underline-offset-4 hover:text-[#2563EB] transition">
+                  Explore 29 Instruction Types →
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <a href="./pages/types.html#tables"
+                  class="block bg-white border border-slate-200/80 rounded-xl p-4 hover:border-blue-300 hover:shadow-xs transition">
+                  <h2 class="text-sm font-semibold text-slate-900">Tables &amp; Features (16)</h2>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    buildBody, buildHeader, buildColgroup, set-serial, set-search, options-show-*
+                  </p>
+                </a>
+
+                <a href="./pages/types.html#forms"
+                  class="block bg-white border border-slate-200/80 rounded-xl p-4 hover:border-blue-300 hover:shadow-xs transition">
+                  <h2 class="text-sm font-semibold text-slate-900">Forms &amp; Selects (5)</h2>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    buildFormField, buildSelectWithOptions, buildSelectOptions, buildDataListWithOptions
+                  </p>
+                </a>
+
+                <a href="./pages/types.html#cards"
+                  class="block bg-white border border-slate-200/80 rounded-xl p-4 hover:border-blue-300 hover:shadow-xs transition">
+                  <h2 class="text-sm font-semibold text-slate-900">Cards &amp; Accordions (4)</h2>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    buildCardHeader, buildCardBody, buildCardFooter, buildAccordionItems
+                  </p>
+                </a>
+
+                <a href="./pages/types.html#lists"
+                  class="block bg-white border border-slate-200/80 rounded-xl p-4 hover:border-blue-300 hover:shadow-xs transition">
+                  <h2 class="text-sm font-semibold text-slate-900">Lists &amp; Menus (4)</h2>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    buildListItems, buildListGroupItems, buildMenuItems, buildMenuCards
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white py-5 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>declarative-instructions · Study V1</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="./pages/story.html" class="hover:text-slate-900 transition">Story</a>
+        <a href="./pages/types.html" class="hover:text-slate-900 transition">Instruction Types</a>
+        <a href="./pages/how-to-use.html" class="hover:text-slate-900 transition">How to Use</a>
+        <a href="./pages/examples.html" class="hover:text-slate-900 transition">Examples</a>
+        <a href="./pages/package.html" class="hover:text-slate-900 transition">Package</a>
+        <a href="../../monaco/v2/index.html" class="hover:text-slate-900 transition">Monaco</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
